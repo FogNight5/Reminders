@@ -1,0 +1,29 @@
+/* Covers the whole app until the PIN has been entered. */
+#pin-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--bg);
+  text-align: center;
+}
+#pin-screen h1 { margin: 0; color: var(--star); }
+#pin-screen label { color: var(--muted); }
+#pin-screen input {
+  width: 7em;
+  padding: 12px;
+  font: inherit;
+  font-size: 24px;
+  letter-spacing: 0.4em;
+  text-align: center;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+}
+#pin-screen p { margin: 0; min-height: 1.4em; color: var(--enemy); }

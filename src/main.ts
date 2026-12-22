@@ -11,8 +11,12 @@ import { watchLocation } from './location/gps';
 import { LocalGameStore, localPlayerId } from './storage/store';
 import { createMap, type GameMap } from './ui/map';
 import { renderPanel } from './ui/panel';
+import { askForPin } from './ui/pin';
 
 const $ = (sel: string) => document.querySelector(sel) as HTMLElement;
+
+// Nothing below runs (no map, no location) until the PIN has been entered.
+await askForPin();
 
 // ── What the app currently knows ─────────────────────────────
 const store = new LocalGameStore();

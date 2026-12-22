@@ -63,6 +63,7 @@ src/
   ui/
     map.ts       draw the map
     panel.ts     draw the panel at the bottom
+    pin.ts       PIN screen for the private test (a sign, not real protection)
   dev/           developer mode, only in `npm run dev`
   main.ts      starts the app and connects the parts
   style.css

@@ -1,7 +1,10 @@
 # Reminders
 
-A location-based game: real places ("Starcatchers") carry their history as a
-memory. Whoever captures them learns it.
+**A location-based game where you walk to real places, capture them, and learn
+their history.**
+
+Real places around you, called Starcatchers, hold memories: true stories of
+what once happened there. Walk up to one, capture it, and discover its story.
 
 ![The map with a captured Starcatcher and its memory](docs/screenshot.jpg)
 

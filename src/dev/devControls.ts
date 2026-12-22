@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────────────────────
 // Developer controls: a "Dev" button and a hint banner.
 //
-// This module is only loaded with `npm run dev` (see main.ts).
-// In the built app for players it does not exist at all – not even
-// as dead code – because the import sits behind `import.meta.env.DEV`.
+// Only used in `npm run dev` and on the private test site (see DEV_TOOLS in
+// main.ts). Vite leaves this file out of any other build, because nothing uses it.
 // ─────────────────────────────────────────────────────────────
-import './devControls.css';
+// As text (`?inline`), so the styles are left out together with this file.
+import css from './devControls.css?inline';
 
 export interface DevControls {
   /** Updates the button and hint to match the current dev mode. */
@@ -13,6 +13,10 @@ export interface DevControls {
 }
 
 export function mountDevControls(onToggle: () => void): DevControls {
+  const style = document.createElement('style');
+  style.textContent = css;
+  document.head.append(style);
+
   const button = document.createElement('button');
   button.id = 'dev-toggle';
   button.title = 'Developer mode: set your location by clicking the map';

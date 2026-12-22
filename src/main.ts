@@ -4,6 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 import './style.css';
 import { PORTALS } from './data/portals';
+import { mountDevControls, type DevControls } from './dev/devControls';
 import { distanceMeters } from './game/geo';
 import { ACTION_RADIUS_M, canCapture, canUndo, ownerFor, portalState } from './game/rules';
 import type { LatLng } from './game/types';
@@ -28,15 +29,15 @@ let selectedId = PORTALS[0].id;
 let followPlayer = true; // center the map on the next GPS position
 let map: GameMap | null = null; // null until the map has loaded
 
-// Developer mode (set location by clicking the map) exists ONLY in
-// `npm run dev`. Vite replaces `import.meta.env.DEV` with `false` when
-// building, and all code behind it is removed from the player's app.
-const DEV_TOOLS = import.meta.env.DEV;
-let devMode = DEV_TOOLS && new URLSearchParams(location.search).has('dev');
-let devControls: import('./dev/devControls').DevControls | null = null;
+// Developer mode (set location by clicking the map) exists in `npm run dev` and in
+// builds made with VITE_DEV_TOOLS=true (the private test site), there only with
+// `?dev` in the address. In every other build Vite removes all code behind it.
+const DEV_REQUESTED = new URLSearchParams(location.search).has('dev');
+const DEV_TOOLS = import.meta.env.DEV || (import.meta.env.VITE_DEV_TOOLS === 'true' && DEV_REQUESTED);
+let devMode = DEV_TOOLS && DEV_REQUESTED;
+let devControls: DevControls | null = null;
 
 if (DEV_TOOLS) {
-  const { mountDevControls } = await import('./dev/devControls');
   devControls = mountDevControls(() => {
     devMode = !devMode;
     render();

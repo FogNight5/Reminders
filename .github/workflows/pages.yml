@@ -28,6 +28,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Private test: developer mode via ?dev. Remove before the public launch.
+          VITE_DEV_TOOLS: 'true'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

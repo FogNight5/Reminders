@@ -28,9 +28,10 @@ npm run dev
 Then open <http://localhost:5173/?dev>. With `?dev` (or the **Dev** button), a
 click on the map sets your location, so you can test everything at your desk.
 
-Developer mode only exists in `npm run dev`. The built app for players
-(`npm run build`) contains no trace of it: the code lives in `src/dev/` and is
-only loaded behind `import.meta.env.DEV`, which Vite removes when building.
+Developer mode exists in `npm run dev` and on the private test site, there only
+with `?dev` in the address. The switch for the test site is
+`VITE_DEV_TOOLS: 'true'` in `.github/workflows/pages.yml`. A build without it
+contains no trace of developer mode (code in `src/dev/`).
 Remember: everything shipped to the browser is readable by anyone, so never put
 secrets (keys, passwords, internal URLs) into frontend code.
 

@@ -1,0 +1,16 @@
+/* Styles for the developer controls – only loaded with `npm run dev`. */
+#dev-hint {
+  display: none;
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 20px);
+  text-align: center;
+  background: var(--star);
+  color: #1b1b1b;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+body.dev #dev-hint { display: block; }

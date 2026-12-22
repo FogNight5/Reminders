@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+.DS_Store
+
+# regenerated on every build (scripts/licenses.mjs)
+public/third-party-licenses.txt
+
+# local Claude Code settings
+.claude/
+
+# private notes, only on this machine
+private/
